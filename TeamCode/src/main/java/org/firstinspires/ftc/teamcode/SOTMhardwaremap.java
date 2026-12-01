@@ -1,6 +1,9 @@
-package org.firstinspires.ftc.teamcode.SOTM;
-
 package org.firstinspires.ftc.teamcode;
+import com.qualcomm.robotcore.hardware.CRServo;
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.hardware.HardwareMap;
+
 
 /*
  CONTROL HUB PORT SETUP
@@ -30,22 +33,7 @@ Servo port 5:
 
 */
 
-
-
-
-//  IMPORTS
-
-// Standard DC Motor
-import com.qualcomm.robotcore.hardware.DcMotor;
-
-// Connects our Java code to the physical hardware configured in the REV Hardware Client.
-import com.qualcomm.robotcore.hardware.HardwareMap;
-
-// Timer utility.  Timing will become useful as we continue building our robot programs.
-import com.qualcomm.robotcore.util.ElapsedTime;
-
-
-public class CampHardwareMap {
+public class SOTMHardwareMap {
 
     // DRIVE MOTORS
 
@@ -96,7 +84,7 @@ The HardwareMap allows our Java program to find the physical devices that have b
         frontRight =hardwareMap.get(DcMotor.class, "frontRight");
         backLeft =hardwareMap.get(DcMotor.class, "backLeft");
         backRight =hardwareMap.get(DcMotor.class,"backRight");
-        intakeMotor =hardwareMap.get(DcMotor.class,"intakeMotor");
+        intake =hardwareMap.get(DcMotor.class,"intake");
         shooter=hardwareMap.get(DcMotor.class,"shooter");
 
         //Servo Name Declarations
@@ -239,9 +227,3 @@ Negative power: Robot moves to the left.
     }// end intake method
 
 } // end CampHardwareMap
-
-
-
-Example using intake method:
-
-        robotName.intake(.5, 1000);
