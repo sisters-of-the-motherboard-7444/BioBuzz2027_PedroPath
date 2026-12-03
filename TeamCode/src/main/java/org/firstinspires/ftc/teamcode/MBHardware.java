@@ -86,12 +86,14 @@ The HardwareMap allows our Java program to find the physical devices that have b
         frontRight =hardwareMap.get(DcMotor.class, "frontRight");
         backLeft =hardwareMap.get(DcMotor.class, "backLeft");
         backRight =hardwareMap.get(DcMotor.class,"backRight");
-        intakeMotor =hardwareMap.get(DcMotor.class,"intakeMotor");
+        intake =hardwareMap.get(DcMotor.class,"intake");
         shooter=hardwareMap.get(DcMotor.class,"shooter");
+        lift = hardwareMap.get(DcMotor.class, "lift");
 
         //Servo Name Declarations
-        leftIntake = hardwareMap.get(CRServo.class, leftIntake);
-        rightIntake = hardwareMap.get(CRServo.class,rightIntake);
+        door = hardwareMap.get(Servo.class, "door");
+        sort = hardwareMap.get(CRServo.class, "sort");
+        load = hardwareMap.get(CRServo.class, "load");
 
         // MOTOR DIRECTIONS
 
@@ -105,8 +107,12 @@ The goal is for positive power on all four motors to make the robot move forward
         frontRight.setDirection(DcMotor.Direction.REVERSE);
         backLeft.setDirection(DcMotor.Direction.FORWARD);
         backRight.setDirection(DcMotor.Direction.REVERSE);
-        intakeMotor.setDirection(DcMotor.Direction.REVERSE);
+        intake.setDirection(DcMotor.Direction.REVERSE);
         shooter.setDirection(DcMotor.Direction.REVERSE);
+        lift.setDirection(DcMotor.Direction.REVERSE);
+
+        sort.setDirection(CRServo.Direction.FORWARD);
+        load.setDirection(CRServo.Direction.FORWARD);
 
         // INITIAL MOTOR POWER
         /*
@@ -117,10 +123,13 @@ We begin with all motors turned off.
         frontRight.setPower(0);
         backLeft.setPower(0);
         backRight.setPower(0);
-        intakeMotor.setPower(0);
+        intake.setPower(0);
         shooter.setPower(0);
+        lift.setPower(0);
 
-
+        sort.setPower(0);
+        load.setPower(0);
+        door.setPosition(0); //starting position for door servo
 
         // INITIAL MOTOR MODE
         /*
@@ -134,8 +143,9 @@ Encoders will be introduced in a later lesson.
         frontRight.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         backLeft.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         backRight.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        intakeMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        intake.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         shooter.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        lift.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
     } // end init()
 
@@ -222,9 +232,7 @@ Negative power: Robot moves to the left.
 
     public void intake(double power, long timeMs) throws InterruptedException {
 
-        intakeMotor.setPower(power);
-        leftIntake.setPower(power);
-        rightIntake.setPower(power);
+        intake.setPower(power);
 
     }// end intake method
 
